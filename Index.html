@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Sitio Turístico</title>
+    <script>
+        function abrirVentana() {
+            const nombre = document.getElementById("nombre").value;
+            const descripcion = document.getElementById("descripcion").value;
+            const provincia = document.getElementById("provincia").value;
+            const tipo = document.querySelector('input[name="tipo"]:checked')?.value || '';
+            const servicios = [];
+            document.querySelectorAll('input[name="servicios[]"]:checked').forEach(chk => {
+                servicios.push(chk.value);
+            });
+            const imagen = document.getElementById("imagen").value.split('\\').pop();
+            const correo = document.getElementById("correo").value;
+            const fecha = document.getElementById("fecha").value;
+
+            const url = `mostrar.php?nombre=${encodeURIComponent(nombre)}&descripcion=${encodeURIComponent(descripcion)}&provincia=${encodeURIComponent(provincia)}&tipo=${encodeURIComponent(tipo)}&servicios=${encodeURIComponent(servicios.join(', '))}&imagen=${encodeURIComponent(imagen)}&correo=${encodeURIComponent(correo)}&fecha=${encodeURIComponent(fecha)}`;
+            
+            window.open(url, '_blank', 'width=700,height=500');
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #b2e2f2, #d1f7d1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            padding: 30px 40px;
+            width: 400px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #0077aa;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        select,
+        textarea,
+        input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #aaa;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            margin-bottom: 15px;
+        }
+
+        input[type="submit"],
+        input[type="reset"] {
+            width: 48%;
+            padding: 10px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            transition: background 0.3s ease;
+        }
+
+        input[type="submit"] {
+            background-color: #28a745;
+        }
+
+        input[type="reset"] {
+            background-color: #dc3545;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #218838;
+        }
+
+        input[type="reset"]:hover {
+            background-color: #c82333;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <h2>Registro de Sitio Turístico</h2>
+        <form onsubmit="abrirVentana(); return false;" method="get">
+            <label>Nombre del sitio turístico:</label>
+            <input type="text" id="nombre" name="nombre" required>
+
+            <label>Descripción del sitio turístico:</label>
+            <textarea id="descripcion" name="descripcion" rows="4" required></textarea>
+
+            <label>Provincia:</label>
+            <select id="provincia" name="provincia" required>
+                <option value="">Seleccione una provincia</option>
+                <option value="Pichincha">Pichincha</option>
+                <option value="Cotopaxi">Cotopaxi</option>
+                <option value="Tungurahua">Tungurahua</option>
+                <option value="Imbabura">Imbabura</option>
+                <option value="Loja">Loja</option>
+            </select>
+
+            <label>Tipo de turismo:</label>
+            <div class="radio-group">
+                <input type="radio" name="tipo" value="Natural"> Natural<br>
+                <input type="radio" name="tipo" value="Cultural"> Cultural<br>
+                <input type="radio" name="tipo" value="Aventura"> Aventura<br>
+                <input type="radio" name="tipo" value="Gastronómico"> Gastronómico
+            </div>
+
+            <label>Servicios disponibles:</label>
+            <div class="checkbox-group">
+                <input type="checkbox" name="servicios[]" value="Guía turística"> Guía turística<br>
+                <input type="checkbox" name="servicios[]" value="Hospedaje"> Hospedaje<br>
+                <input type="checkbox" name="servicios[]" value="Alimentación"> Alimentación<br>
+                <input type="checkbox" name="servicios[]" value="Transporte"> Transporte
+            </div>
+
+            <label>Imagen representativa:</label>
+            <input type="file" id="imagen" name="imagen">
+
+            <label>Correo de contacto:</label>
+            <input type="email" id="correo" name="correo" required>
+
+            <label>Fecha de registro:</label>
+            <input type="date" id="fecha" name="fecha" required>
+
+            <div class="button-container">
+                <input type="submit" value="Enviar">
+                <input type="reset" value="Limpiar">
+            </div>
+        </form>
+    </div>
+</body>
+</html>
